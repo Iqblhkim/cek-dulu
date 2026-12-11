@@ -4,7 +4,7 @@ const assets = require('../lib/brand-assets');
 // Diakses lewat rewrite vercel.json: /logo.png, /apple-touch-icon.png, /favicon-32.png
 module.exports = (req, res) => {
   const name = new URL(req.url, 'http://localhost').searchParams.get('name');
-  const b64 = assets[name];
+  const b64 = Object.prototype.hasOwnProperty.call(assets, name) ? assets[name] : null;
   if (!b64) { res.status(404).json({ error: 'asset tidak ditemukan' }); return; }
   const buf = Buffer.from(b64, 'base64');
   res.writeHead(200, {
