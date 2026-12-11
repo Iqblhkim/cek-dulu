@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "MOCK=1 node server.js",
     "start": "node server.js",
-    "test": "node test/score.test.js && node test/parse.test.js && node test/onchain.test.js && node test/telegram.test.js"
+    "test": "node test/score.test.js && node test/parse.test.js && node test/onchain.test.js && node test/telegram.test.js && node test/cache.test.js"
   },
   "version": "0.3.0"
 }
