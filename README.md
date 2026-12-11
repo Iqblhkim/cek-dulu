@@ -39,7 +39,7 @@ The whole app was built during the hackathon window, starting 11 December 2026.
 project; this codebase, UI, and CoinGecko integration are new.)
 
 - **Live demo:** https://cek-dulu-two.vercel.app (live mode, real CoinGecko data — verified 11 Dec 2026: Wrapped SOL scored 81/100 Relatif Aman)
-- **Video demo:** _added before submission (max 3 minutes)_
+- **Video demo (1:49):** https://youtu.be/6BDhuMPeZ8c
 
 ## Screenshots
 
