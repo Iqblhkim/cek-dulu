@@ -17,6 +17,8 @@ try {
 } catch { /* .env tidak wajib: tanpa key aplikasi jalan mode demo */ }
 
 const { checkInput, examples, mode } = require('./lib/handler');
+const brandAssets = require('./lib/brand-assets');
+const BRAND_ROUTES = { '/logo.png': 'logo', '/apple-touch-icon.png': 'apple-touch-icon', '/favicon-32.png': 'favicon-32' };
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC = path.join(__dirname, 'public');
@@ -40,6 +42,12 @@ const json = (res, status, body) => {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
 
+  const brand = BRAND_ROUTES[url.pathname] || (url.pathname === '/api/asset' ? url.searchParams.get('name') : null);
+  if (brand && brandAssets[brand]) {
+    const buf = Buffer.from(brandAssets[brand], 'base64');
+    res.writeHead(200, { 'content-type': 'image/png', 'content-length': buf.length, 'cache-control': 'public, max-age=86400, immutable' });
+    return res.end(buf);
+  }
   if (url.pathname === '/api/health') return json(res, 200, { ok: true, mode: mode() });
   if (url.pathname === '/api/examples') return json(res, 200, examples());
   if (url.pathname === '/api/check') {
