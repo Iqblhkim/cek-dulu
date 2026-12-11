@@ -1,1 +1,23 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","functions":{"api/*.js":{"maxDuration":15}},"outputDirectory":"public"}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 15
+    }
+  },
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/logo.png",
+      "destination": "/api/asset?name=logo"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/api/asset?name=apple-touch-icon"
+    },
+    {
+      "source": "/favicon-32.png",
+      "destination": "/api/asset?name=favicon-32"
+    }
+  ]
+}
