@@ -21,12 +21,20 @@ Perintah: `/cek <alamat/link>`, `/radar`, `/help`. Di grup pakai `/cek`
 
 ## Yang dilakukan Novi setelah token terpasang
 
-Deploy, lalu daftarkan webhook (token hanya dibaca dari env, tidak
-pernah ditampilkan):
+Deploy, lalu daftarkan webhook lewat self-register endpoint (server
+memakai token dari env untuk `setWebhook` ke URL tetapnya sendiri;
+token tidak pernah dikirim/ditampilkan di luar Vercel):
 
 ```
-https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://cek-dulu-two.vercel.app/api/telegram&secret_token=<TELEGRAM_WEBHOOK_SECRET>
+curl -X POST https://cek-dulu-two.vercel.app/api/telegram \
+  -H 'content-type: application/json' -d '{"setup":true}'
+# -> {"ok":true,"setup":true,"webhook":"https://cek-dulu-two.vercel.app/api/telegram"}
 ```
+
+Endpoint setup hanya bisa mendaftarkan URL tetap itu (tidak bisa
+diarahkan ke alamat lain) dan di-rate-limit per IP. Bila
+`TELEGRAM_WEBHOOK_SECRET` terpasang, server sekalian mendaftarkannya
+sebagai `secret_token`.
 
 Lalu tes: kirim mint token ke bot, pastikan vonis + tombol muncul.
 

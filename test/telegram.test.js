@@ -2,6 +2,7 @@
 /* Tes bot Telegram dengan mock checkInput — tanpa token, tanpa jaringan. */
 const assert = require('assert');
 const { handleUpdate, formatVerdict } = require('../lib/telegram');
+const telegramEndpoint = require('../api/telegram');
 
 const MINT = '7JzJtTcUwwaWChZ1FUSGqdjKiFRnPbz8fBr5yrGSpump';
 const fakeBody = {
@@ -90,6 +91,65 @@ const upd = (text, type = 'private') => ({
     { message: { text: MINT, chat: { id: 1, type: 'private' }, from: { is_bot: true } } },
     { checkInput: okCheck }), null);
   n += 2; console.log('ok - update kosong & pesan bot lain: diam');
+
+  // Self-register webhook: POST {setup:true} -> setWebhook URL tetap,
+  // token dari env saja, tidak muncul di respons.
+  {
+    const prevToken = process.env.TELEGRAM_BOT_TOKEN;
+    const prevSecret = process.env.TELEGRAM_WEBHOOK_SECRET;
+    const prevFetch = global.fetch;
+    process.env.TELEGRAM_BOT_TOKEN = 'TEST_TOKEN_NOT_REAL';
+    process.env.TELEGRAM_WEBHOOK_SECRET = 'test-webhook-secret';
+    const calls = [];
+    let tgOk = true;
+    global.fetch = async (url, opts) => {
+      calls.push({ url, payload: JSON.parse(opts.body) });
+      return { ok: tgOk, json: async () => ({ ok: tgOk, result: tgOk }) };
+    };
+    const call = async (body, headers = {}) => {
+      const out = {};
+      const res = {
+        status(code) { out.code = code; return this; },
+        json(b) { out.body = b; return this; },
+      };
+      await telegramEndpoint({ method: 'POST', headers, body }, res);
+      return out;
+    };
+    try {
+      const setup = await call({ setup: true }, { 'x-forwarded-for': '192.0.2.1' });
+      t('setup: balas ok + webhook tetap, tanpa token', () => {
+        assert.strictEqual(setup.code, 200);
+        assert.strictEqual(setup.body.ok, true);
+        assert.strictEqual(setup.body.webhook, 'https://cek-dulu-two.vercel.app/api/telegram');
+        assert(!JSON.stringify(setup.body).includes('TEST_TOKEN_NOT_REAL'));
+      });
+      t('setup: setWebhook pakai URL tetap + secret_token dari env', () => {
+        assert.strictEqual(calls.length, 1);
+        assert(calls[0].url.endsWith('/setWebhook'));
+        assert.strictEqual(calls[0].payload.url, 'https://cek-dulu-two.vercel.app/api/telegram');
+        assert.strictEqual(calls[0].payload.secret_token, 'test-webhook-secret');
+        assert.deepStrictEqual(calls[0].payload.allowed_updates, ['message']);
+      });
+      tgOk = false;
+      const gagal = await call({ setup: true }, { 'x-forwarded-for': '192.0.2.2' });
+      t('setup: Telegram gagal -> 502 tanpa token', () => {
+        assert.strictEqual(gagal.code, 502);
+        assert(!JSON.stringify(gagal.body).includes('TEST_TOKEN_NOT_REAL'));
+      });
+      const before = calls.length;
+      const noSecret = await call(upd('/start'), { 'x-forwarded-for': '192.0.2.3' });
+      t('update biasa tanpa header secret tetap ditolak 401', () => {
+        assert.strictEqual(noSecret.code, 401);
+        assert.strictEqual(calls.length, before);
+      });
+    } finally {
+      global.fetch = prevFetch;
+      if (prevToken === undefined) delete process.env.TELEGRAM_BOT_TOKEN;
+      else process.env.TELEGRAM_BOT_TOKEN = prevToken;
+      if (prevSecret === undefined) delete process.env.TELEGRAM_WEBHOOK_SECRET;
+      else process.env.TELEGRAM_WEBHOOK_SECRET = prevSecret;
+    }
+  }
 
   console.log(`\n${n}/${n} tes telegram lolos`);
 })().catch((e) => { console.error(e); process.exit(1); });
