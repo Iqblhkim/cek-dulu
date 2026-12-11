@@ -8,124 +8,243 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 <style>
   :root{
-    --bg:#0b1020; --card:#151b31; --card2:#1b2340; --text:#f2f5ff; --muted:#9aa7c7;
-    --line:#263056; --accent:#8be04e; --accent2:#38bdf8;
-    --aman:#22c55e; --waspada:#f59e0b; --bahaya:#ef4444;
-    --radius:18px;
+    --bg:#060a13; --panel:rgba(20,27,47,.66); --panel2:rgba(12,18,36,.82);
+    --text:#f5f8ff; --muted:#a3b3d4; --faint:#7286ad; --line:rgba(128,152,208,.18);
+    --line-soft:rgba(128,152,208,.11);
+    --accent:#93e35a; --accent2:#45c3f7; --violet:#8b96f8;
+    --aman:#2bd46b; --waspada:#f5a623; --bahaya:#f4504f; --radius:24px;
+    --ease:cubic-bezier(.22,.9,.28,1); --ease-soft:cubic-bezier(.33,1,.45,1);
+    --shadow:0 24px 52px -18px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.28);
   }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-  body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text);
-    background:radial-gradient(900px 500px at 80% -10%, #1d2a52 0%, transparent 60%),
-               radial-gradient(700px 420px at -10% 10%, #123524 0%, transparent 55%), var(--bg);
-    min-height:100dvh;}
-  .wrap{max-width:560px; margin:0 auto; padding:20px 16px 40px}
-  header{text-align:center; padding:14px 0 6px}
-  .logo{font-size:44px; line-height:1}
-  h1{margin:8px 0 4px; font-size:34px; letter-spacing:-.5px}
-  h1 .g{color:var(--accent)}
-  .tag{color:var(--muted); margin:0 8px; font-size:15px; line-height:1.45}
-  .demo-banner{display:none; margin:16px 0 0; padding:10px 14px; border:1px dashed var(--waspada);
-    border-radius:12px; color:#fcd9a0; background:rgba(245,158,11,.08); font-size:13.5px; text-align:center}
-  .card{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
-    border-radius:var(--radius); padding:16px; margin-top:16px; box-shadow:0 12px 32px rgba(0,0,0,.35)}
-  label{font-size:13px; color:var(--muted); display:block; margin-bottom:8px}
-  .row{display:flex; gap:8px}
-  input{flex:1; min-width:0; padding:14px; border-radius:12px; border:1px solid var(--line);
-    background:#0d1327; color:var(--text); font-size:15px; outline:none}
-  input:focus{border-color:var(--accent2)}
-  button{border:0; border-radius:12px; padding:14px 18px; font-size:15px; font-weight:700; cursor:pointer}
-  .btn-main{background:linear-gradient(135deg,var(--accent),#4ade80); color:#0a1a05; flex:0 0 auto}
-  .btn-main:active{transform:scale(.98)}
-  .btn-ghost{background:#0d1327; color:var(--muted); border:1px solid var(--line); padding:14px 12px; font-weight:600}
-  .examples{margin-top:14px}
-  .examples p{margin:0 0 8px; font-size:13px; color:var(--muted)}
-  .chips{display:flex; flex-wrap:wrap; gap:8px}
-  .chip{background:#0d1327; border:1px solid var(--line); color:var(--text); padding:9px 13px;
-    border-radius:999px; font-size:13.5px; font-weight:600; cursor:pointer}
-  .chip:active{transform:scale(.97)}
-  .chip .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; vertical-align:1px}
-  .error{display:none; margin-top:14px; padding:12px 14px; border-radius:12px; font-size:14px; line-height:1.5;
-    background:rgba(239,68,68,.1); border:1px solid rgba(239,68,68,.45); color:#fecaca}
-  .loading{display:none; text-align:center; padding:26px 0 8px; color:var(--muted); font-size:14.5px}
-  .spinner{width:38px; height:38px; margin:0 auto 12px; border-radius:50%;
-    border:4px solid var(--line); border-top-color:var(--accent); animation:spin .8s linear infinite}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+    background:
+      radial-gradient(760px 440px at 88% -8%,rgba(69,195,247,.17),transparent 64%),
+      radial-gradient(680px 480px at -14% 6%,rgba(147,227,90,.13),transparent 60%),
+      radial-gradient(600px 560px at 55% 112%,rgba(139,150,248,.12),transparent 62%),
+      var(--bg);
+    min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"ss01","cv11"}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(140,165,220,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(140,165,220,.05) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 75%)}
+  .wrap{position:relative;max-width:640px;margin:0 auto;padding:20px 18px 52px}
+  @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.995);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+  .rise{animation:rise .7s var(--ease) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.17s}.rise.d3{animation-delay:.26s}
+
+  /* Top bar ala dashboard modern: merek kiri, status kanan */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.3px}
+  .brand .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+    background:linear-gradient(145deg,rgba(139,224,78,.28),rgba(56,189,248,.22));
+    border:1px solid rgba(139,224,78,.4);box-shadow:0 6px 18px rgba(56,189,248,.18)}
+  .brand .g{color:var(--accent)}
+  .live-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#b9f5c8;
+    background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);padding:7px 12px;border-radius:999px;white-space:nowrap}
+  .live-badge i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+
+  header{padding:34px 2px 6px}
+  .eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent2);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);
+    padding:6px 11px;border-radius:999px}
+  h1{margin:16px 0 12px;font-size:clamp(36px,9.5vw,48px);line-height:1.02;letter-spacing:-1.6px;font-weight:830}
+  h1 .g{background:linear-gradient(94deg,#a8ec6e,var(--accent) 38%,#4ade80 62%,var(--accent2));
+    background-size:180% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:sheen 7s var(--ease-soft) infinite alternate}
+  @keyframes sheen{from{background-position:0% 0}to{background-position:100% 0}}
+  .tag{color:var(--muted);margin:0;font-size:15.5px;line-height:1.68;max-width:34em;letter-spacing:.002em}
+  .tag b{font-weight:800}
+  .demo-banner{display:none;margin:16px 0 0;padding:11px 14px;border:1px dashed rgba(245,158,11,.6);
+    border-radius:14px;color:#fcd9a0;background:rgba(245,158,11,.08);font-size:13.5px}
+
+  .card{position:relative;background:linear-gradient(180deg,rgba(30,40,70,.72),var(--panel) 55%);
+    border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:20px;
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07);
+    backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
+  .search-card{padding:22px}
+  label{font-size:13px;font-weight:700;color:#c7d4f2;display:block;margin-bottom:10px;letter-spacing:.01em}
+  .row{display:flex;gap:9px}
+  input{flex:1;min-width:0;padding:16px 16px;border-radius:16px;border:1.5px solid var(--line);
+    background:rgba(6,10,19,.66);color:var(--text);font-size:15px;outline:none;letter-spacing:.01em;
+    transition:border-color .35s var(--ease),box-shadow .45s var(--ease),background .35s var(--ease)}
+  input::placeholder{color:#63749c}
+  input:focus{border-color:rgba(69,195,247,.75);background:rgba(6,10,19,.85);box-shadow:0 0 0 4px rgba(69,195,247,.14),0 10px 26px -12px rgba(69,195,247,.45)}
+  button{border:0;border-radius:16px;padding:15px 18px;font-size:15px;font-weight:740;cursor:pointer;
+    font-family:inherit;letter-spacing:.005em;
+    transition:transform .28s var(--ease),box-shadow .4s var(--ease),background .35s var(--ease),border-color .35s var(--ease),color .3s var(--ease),opacity .3s}
+  button:active{transform:scale(.972);transition-duration:.09s}
+  button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  .btn-main{position:relative;overflow:hidden;width:100%;margin-top:13px;padding:17px;font-size:16px;color:#07160a;
+    background:linear-gradient(94deg,#a8ec6e,var(--accent) 45%,#3fd68a);
+    box-shadow:0 14px 32px -10px rgba(74,222,128,.5),inset 0 1px 0 rgba(255,255,255,.45)}
+  .btn-main::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.42) 50%,transparent 68%);
+    transform:translateX(-130%);transition:transform .8s var(--ease)}
+  .btn-main:hover:not(:disabled){transform:translateY(-1.5px);box-shadow:0 19px 40px -12px rgba(74,222,128,.58),inset 0 1px 0 rgba(255,255,255,.5)}
+  .btn-main:hover:not(:disabled)::after{transform:translateX(130%)}
+  .btn-main:disabled{opacity:.55;cursor:wait}
+  .btn-ghost{background:rgba(13,19,39,.85);color:#c7d4f2;border:1.5px solid var(--line);padding:15px 14px}
+  .btn-ghost:hover{border-color:rgba(56,189,248,.55);color:#fff}
+  .sources{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .sources span{font-size:11.5px;font-weight:650;color:var(--muted);border:1px solid var(--line);
+    background:rgba(7,11,20,.5);padding:5px 10px;border-radius:999px}
+  .hint{color:var(--muted);font-size:12.5px;line-height:1.55;margin:10px 2px 0}
+  .examples{margin-top:17px;padding-top:16px;border-top:1px solid var(--line)}
+  .examples p{margin:0 0 10px;font-size:13px;color:var(--muted);font-weight:650}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scroll-snap-type:x mandatory;
+    scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;scroll-snap-align:start;background:rgba(7,11,20,.66);border:1.5px solid var(--line);
+    color:var(--text);padding:11px 15px;border-radius:999px;font-size:13.5px;font-weight:700}
+  .chip:hover{border-color:rgba(147,227,90,.55);transform:translateY(-1.5px);box-shadow:0 10px 22px -12px rgba(147,227,90,.55)}
+  .chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px;
+    box-shadow:0 0 8px currentColor}
+  .error{display:none;margin-top:14px;padding:13px 15px;border-radius:14px;font-size:14px;line-height:1.55;
+    background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.45);color:#fecaca;animation:rise .35s both}
+  .loading{display:none;text-align:center;padding:30px 0 12px;color:var(--muted);font-size:14.5px;animation:rise .45s var(--ease) both}
+  .spinner{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;
+    border:3.5px solid rgba(128,152,208,.22);border-top-color:var(--accent);border-right-color:var(--accent2);animation:spin .8s cubic-bezier(.5,.15,.5,.85) infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  #result{display:none}
-  .verdict{display:flex; gap:16px; align-items:center}
-  .ring{position:relative; width:104px; height:104px; flex:0 0 auto}
+
+  /* Strip keunggulan: pola "tiles" ringkas, tetap sederhana */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .feature{background:linear-gradient(180deg,rgba(30,40,70,.5),var(--panel));border:1px solid var(--line-soft);
+    border-radius:19px;padding:15px 13px;backdrop-filter:blur(10px);
+    transition:transform .35s var(--ease),border-color .35s var(--ease)}
+  .feature:hover{transform:translateY(-2px);border-color:var(--line)}
+  .feature .fi{font-size:19px}
+  .feature b{display:block;font-size:13px;margin:6px 0 2px;line-height:1.3}
+  .feature span{font-size:11.5px;color:var(--muted);line-height:1.45;display:block}
+
+  /* Hasil */
+  #result{display:none;padding:0;overflow:hidden}
+  #result>*{animation:rise .65s var(--ease) both}
+  #result>*:nth-child(2){animation-delay:.09s}#result>*:nth-child(3){animation-delay:.17s}
+  .verdict{display:flex;gap:20px;align-items:center;padding:26px 22px 22px;
+    background:
+      radial-gradient(340px 220px at 12% 30%,color-mix(in srgb,var(--vc) 26%,transparent),transparent 68%),
+      linear-gradient(135deg,color-mix(in srgb,var(--vc) 13%,transparent),transparent 62%);
+    border-bottom:1px solid var(--line-soft)}
+  .ring{position:relative;width:112px;height:112px;flex:0 0 auto;filter:drop-shadow(0 8px 20px color-mix(in srgb,var(--vc) 35%,transparent))}
   .ring svg{transform:rotate(-90deg)}
-  .ring .num{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center}
-  .ring .num b{font-size:32px; line-height:1}
-  .ring .num span{font-size:10.5px; color:var(--muted); margin-top:3px}
-  .v-emoji{font-size:30px}
-  .v-label{font-size:23px; font-weight:800; margin:2px 0 4px; line-height:1.15}
-  .v-token{color:var(--muted); font-size:14px; line-height:1.45; word-break:break-word}
-  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px}
-  .stat{background:#0d1327; border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center}
-  .stat b{display:block; font-size:15px; margin-top:2px}
-  .stat span{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
+  .ring .arc{transition:stroke-dasharray 1.25s var(--ease) .12s}
+  .ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .num b{font-size:37px;line-height:1;letter-spacing:-1.4px;font-variant-numeric:tabular-nums}
+  .ring .num span{font-size:10.5px;color:var(--muted);margin-top:4px;font-weight:650}
+  .v-label{font-size:27px;font-weight:835;margin:0 0 6px;line-height:1.1;letter-spacing:-.7px}
+  .v-token{color:var(--muted);font-size:13.5px;line-height:1.55;word-break:break-word}
+  .v-token .addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+  .risk-summary{display:flex;flex-wrap:wrap;gap:7px;padding:16px 22px 0}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:750;
+    padding:6px 11px;border-radius:999px;border:1px solid}
+  .pill.ok{color:#86efac;background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.4)}
+  .pill.warn{color:#fcd34d;background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.42)}
+  .pill.bad{color:#fca5a5;background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.42)}
+  .pill.unknown{color:#c7d4f2;background:rgba(120,144,200,.1);border-color:var(--line)}
+  .result-body{padding:6px 22px 24px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+  .stat{background:rgba(6,10,19,.52);border:1px solid var(--line-soft);border-radius:18px;padding:15px 8px;text-align:center}
+  .stat b{display:block;font-size:16.5px;margin-top:4px;letter-spacing:-.35px;font-variant-numeric:tabular-nums}
+  .stat span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;font-weight:750}
   .up{color:#4ade80}.down{color:#f87171}
-  h2{font-size:16px; margin:20px 0 10px}
-  .check{display:flex; gap:11px; padding:11px 0; border-top:1px solid var(--line)}
-  .check:first-of-type{border-top:0}
-  .check .ic{font-size:18px; flex:0 0 auto; margin-top:1px}
-  .check b{font-size:14.5px; display:block}
-  .check p{margin:3px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5}
-  .hint{color:var(--muted); font-size:12.5px; line-height:1.55; margin:9px 2px 0}
-  .hint b{color:var(--text)}
-  .coverage{margin-top:14px; background:#0d1327; border:1px solid var(--line); border-radius:12px; padding:11px 13px}
-  .coverage .bar{height:8px; border-radius:99px; background:var(--line); overflow:hidden; margin:8px 0}
-  .coverage .bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--accent2),var(--accent))}
-  .coverage p{margin:0; font-size:13px; color:var(--muted); line-height:1.55}
+  h2{font-size:16.5px;margin:26px 0 12px;letter-spacing:-.35px;font-weight:780}
+  .checks{display:grid;gap:10px}
+  .check{display:flex;gap:13px;padding:15px 16px;border:1px solid var(--line-soft);border-radius:19px;
+    background:linear-gradient(180deg,rgba(30,40,70,.34),rgba(6,10,19,.5));
+    border-left:3.5px solid var(--line);animation:rise .6s var(--ease) both;
+    transition:transform .35s var(--ease),border-color .35s var(--ease)}
+  .check:hover{transform:translateX(2px)}
+  .check.ok{border-left-color:var(--aman)}.check.warn{border-left-color:var(--waspada)}
+  .check.bad{border-left-color:var(--bahaya)}
+  .check .ic{width:36px;height:36px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-size:17px;
+    background:rgba(120,144,200,.12)}
+  .check.ok .ic{background:rgba(34,197,94,.14)}.check.warn .ic{background:rgba(245,158,11,.14)}
+  .check.bad .ic{background:rgba(239,68,68,.14)}
+  .check b{font-size:14.5px;display:block;line-height:1.35}
+  .check p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.62}
+  .coverage{margin-top:16px;background:rgba(7,11,20,.6);border:1px solid var(--line);border-radius:17px;padding:15px}
+  .coverage .bar{height:9px;border-radius:99px;background:rgba(120,144,200,.2);overflow:hidden;margin:10px 0}
+  .coverage .bar i{display:block;height:100%;border-radius:99px;width:0;
+    background:linear-gradient(90deg,var(--accent2),#4ade80,var(--accent));transition:width 1.15s var(--ease) .25s}
+  .coverage p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
   .coverage p b{color:var(--text)}
-  details.limits{margin-top:14px; border:1px solid var(--line); border-radius:12px; padding:11px 13px; background:#0d1327}
-  details.limits summary{cursor:pointer; font-size:13.5px; font-weight:700}
-  details.limits li{color:var(--muted); font-size:13px; line-height:1.55; margin:7px 0}
-  .cardimg{width:100%; border-radius:14px; border:1px solid var(--line); margin-top:16px; display:block}
-  .share{width:100%; margin-top:18px; background:linear-gradient(135deg,var(--accent2),#818cf8); color:#06121f}
-  .share2{width:100%; margin-top:9px; background:#0d1327; color:var(--text); border:1px solid var(--line)}
-  .note{color:var(--muted); font-size:12.5px; line-height:1.55; margin-top:14px}
-  .history{margin-top:18px}
-  .history button{display:block; width:100%; text-align:left; background:none; color:var(--muted);
-    padding:9px 2px; font-size:13.5px; font-weight:500; border-top:1px solid var(--line); border-radius:0}
-  footer{text-align:center; color:var(--muted); font-size:12.5px; line-height:1.7; margin-top:26px}
-  footer a{color:var(--accent); text-decoration:none; font-weight:600}
-  .cg{display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--line);
-    border-radius:999px; padding:7px 14px; margin-bottom:10px}
-  .cg i{width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #b7f07a, #4c9a2a);
-    display:inline-block}
+  details.limits{margin-top:14px;border:1px solid var(--line);border-radius:17px;padding:14px 15px;background:rgba(7,11,20,.6)}
+  details.limits summary{cursor:pointer;font-size:13.5px;font-weight:750}
+  details.limits li{color:var(--muted);font-size:13px;line-height:1.6;margin:7px 0}
+  .cardimg{width:100%;border-radius:19px;border:1px solid var(--line-soft);margin-top:19px;display:block;
+    box-shadow:0 18px 40px -14px rgba(0,0,0,.55)}
+  .share{width:100%;margin-top:16px;padding:16px;color:#04121f;
+    background:linear-gradient(92deg,var(--accent2),var(--violet));box-shadow:0 12px 28px rgba(56,189,248,.26)}
+  .share:hover{transform:translateY(-1px)}
+  .share2{width:100%;margin-top:9px;background:rgba(7,11,20,.66);color:var(--text);border:1.5px solid var(--line)}
+  .share2:hover{border-color:rgba(56,189,248,.55)}
+  .note{color:var(--muted);font-size:12.5px;line-height:1.6;margin-top:15px}
+  .history{margin-top:22px}
+  .history h2{margin:0 2px 10px}
+  .history button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;
+    background:var(--panel);border:1px solid var(--line);color:var(--muted);
+    padding:14px 15px;font-size:13.5px;font-weight:600;border-radius:16px;margin-top:8px}
+  .history button:hover{border-color:rgba(139,224,78,.5);color:var(--text)}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:30px}
+  footer a{color:var(--accent);text-decoration:none;font-weight:700}
+  .cg{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+    border-radius:999px;padding:8px 15px;margin-bottom:12px}
+  .cg i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b7f07a,#4c9a2a);display:inline-block}
+  @media (max-width:400px){
+    .verdict{gap:14px;padding:19px 16px 16px}.result-body{padding:4px 16px 18px}
+    .risk-summary{padding:13px 16px 0}.ring{width:96px;height:96px}.ring svg{width:96px;height:96px}
+    .v-label{font-size:22px}.features{gap:7px}.feature{padding:11px 9px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="logo">🛡️</div>
-    <h1>Cek <span class="g">Dulu</span></h1>
-    <p class="tag">Sebelum beli token Solana, cek dulu.<br>
-      Tempel contract address atau link tokennya, kami kasih vonis sederhana:
+  <div class="topbar rise">
+    <div class="brand"><span class="mark">🛡️</span><span>Cek <span class="g">Dulu</span></span></div>
+    <span class="live-badge"><i></i>Data onchain live</span>
+  </div>
+  <header class="rise d1">
+    <span class="eyebrow">Cek token Solana · Bahasa Indonesia</span>
+    <h1>Sebelum beli,<br><span class="g">cek dulu.</span></h1>
+    <p class="tag">Tempel alamat atau link token dari grup. Dalam hitungan detik kamu dapat vonis
       <b style="color:var(--aman)">hijau</b>, <b style="color:var(--waspada)">kuning</b>, atau
-      <b style="color:var(--bahaya)">merah</b> — tanpa jargon.</p>
+      <b style="color:var(--bahaya)">merah</b> — lengkap dengan alasannya, tanpa jargon.</p>
     <div class="demo-banner" id="demoBanner">🧪 Mode demo: contoh token di bawah memakai data contoh.
       Data asli CoinGecko aktif setelah API key terpasang di server.</div>
   </header>
 
-  <section class="card">
+  <section class="card search-card rise d2">
     <label for="addr">Contract address atau link token Solana</label>
     <div class="row">
       <input id="addr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
              placeholder="Alamat token, atau link DexScreener / pump.fun / …">
       <button class="btn-ghost" id="pasteBtn" type="button">Tempel</button>
     </div>
-    <p class="hint">Dapat link dari grup? Tempel saja apa adanya — kami kenali link
-      <b>DexScreener</b>, <b>Jupiter</b>, <b>pump.fun</b>, <b>Birdeye</b>, dan <b>Solscan</b>,
-      bahkan teks chat yang mengandung alamat token.</p>
-    <button class="btn-main" id="checkBtn" type="button" style="width:100%; margin-top:10px">🔍 Cek Token</button>
+    <button class="btn-main" id="checkBtn" type="button">🔍 Cek Token Sekarang</button>
+    <div class="sources" aria-label="Link yang dikenali">
+      <span>DexScreener</span><span>Jupiter</span><span>pump.fun</span><span>Birdeye</span><span>Solscan</span><span>Teks chat grup</span>
+    </div>
+    <p class="hint">Dapat link dari grup? Tempel saja apa adanya, tidak perlu cari contract address sendiri.</p>
     <div class="examples">
       <p id="examplesNote">Belum punya alamat? Coba contoh ini:</p>
       <div class="chips" id="chips"></div>
     </div>
     <div class="error" id="error"></div>
     <div class="loading" id="loading"><div class="spinner"></div>Mengambil data onchain dari CoinGecko…</div>
+  </section>
+
+  <section class="features rise d3" aria-label="Keunggulan Cek Dulu">
+    <div class="feature"><span class="fi">🧭</span><b>7 pemeriksaan</b><span>Likuiditas sampai konsentrasi holder</span></div>
+    <div class="feature"><span class="fi">💬</span><b>Bahasa santai</b><span>Alasan jelas, bukan istilah teknis</span></div>
+    <div class="feature"><span class="fi">🖼️</span><b>Kartu vonis</b><span>Siap diteruskan ke grup WA/Telegram</span></div>
   </section>
 
   <section class="card" id="result" aria-live="polite"></section>
@@ -189,8 +308,8 @@ function renderHistory(){
   let items = [];
   try { items = JSON.parse(localStorage.getItem('cekDuluHistory') || '[]'); } catch {}
   if (!items.length) { $('history').innerHTML = ''; return; }
-  $('history').innerHTML = '<h2 style="margin-bottom:2px">Terakhir dicek</h2>' + items.map((i) =>
-    `<button data-addr="${esc(i.address)}">${EMOJI[i.verdict] || ''} ${esc(i.symbol)} — skor ${i.score}/100 · ${esc(i.address.slice(0,6))}…${esc(i.address.slice(-4))}</button>`
+  $('history').innerHTML = '<h2>Terakhir dicek</h2>' + items.map((i) =>
+    `<button data-addr="${esc(i.address)}"><span>${EMOJI[i.verdict] || ''} <b>${esc(i.symbol)}</b> · skor ${i.score}/100</span><span>${esc(i.address.slice(0,6))}…${esc(i.address.slice(-4))} ›</span></button>`
   ).join('');
   document.querySelectorAll('#history button').forEach((b) => b.addEventListener('click', () => {
     $('addr').value = b.dataset.addr; check();
@@ -212,24 +331,28 @@ function render(r){
   const circ = 2 * Math.PI * 45;
   const filled = circ * (r.score / 100);
   const change = r.priceChange24hPct;
+  const counts = { ok:0, warn:0, bad:0, unknown:0 };
+  r.checks.forEach((c) => { if (c.status in counts) counts[c.status]++; });
+  const pill = (cls, label) => counts[cls] ? `<span class="pill ${cls}">${counts[cls]} ${label}</span>` : '';
   $('result').innerHTML = `
-    <div class="verdict">
+    <div class="verdict" style="--vc:${color}">
       <div class="ring">
         <svg width="104" height="104" viewBox="0 0 104 104">
           <circle cx="52" cy="52" r="45" fill="none" stroke="#263056" stroke-width="9"/>
-          <circle cx="52" cy="52" r="45" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round"
-                  stroke-dasharray="${filled} ${circ}"/>
+          <circle class="arc" cx="52" cy="52" r="45" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round"
+                  stroke-dasharray="0 ${circ}" data-filled="${filled} ${circ}"/>
         </svg>
-        <div class="num"><b>${r.score}</b><span>dari 100</span></div>
+        <div class="num"><b data-score="${r.score}">0</b><span>dari 100</span></div>
       </div>
       <div>
-        <div class="v-emoji">${EMOJI[r.verdict]}</div>
-        <div class="v-label" style="color:${color}">${esc(r.label)}</div>
+        <div class="v-label" style="color:${color}">${EMOJI[r.verdict]} ${esc(r.label)}</div>
         <div class="v-token"><b style="color:var(--text)">${esc(r.name)}</b> (${esc(r.symbol)})<br>
-          ${esc(r.address.slice(0,8))}…${esc(r.address.slice(-6))}${r.demo ? ' · <b>data demo</b>' : ''}
+          <span class="addr">${esc(r.address.slice(0,8))}…${esc(r.address.slice(-6))}</span>${r.demo ? ' · <b>data demo</b>' : ''}
           ${r.inputSource && r.inputSource !== 'alamat' ? `<br>📎 Diterjemahkan dari link ${esc(r.inputSource)}` : ''}</div>
       </div>
     </div>
+    <div class="risk-summary">${pill('ok','aman')}${pill('warn','waspada')}${pill('bad','bahaya')}${pill('unknown','data kosong')}</div>
+    <div class="result-body">
     <div class="stats">
       <div class="stat"><span>Harga</span><b>${fmtPrice(r.priceUsd)}</b></div>
       <div class="stat"><span>24 jam</span><b class="${change == null ? '' : change >= 0 ? 'up' : 'down'}">${
@@ -237,9 +360,11 @@ function render(r){
       <div class="stat"><span>Holder</span><b>${r.holderCount == null ? '—' : r.holderCount.toLocaleString('id-ID')}</b></div>
     </div>
     <h2>Kenapa vonisnya begitu?</h2>
-    ${r.checks.map((c) => `
-      <div class="check"><div class="ic">${ICONS[c.status] || '❔'}</div>
+    <div class="checks">
+    ${r.checks.map((c, i) => `
+      <div class="check ${esc(c.status)}" style="animation-delay:${(0.22 + i * 0.07).toFixed(2)}s"><div class="ic">${ICONS[c.status] || '❔'}</div>
         <div><b>${esc(c.title)}</b><p>${esc(c.detail)}</p></div></div>`).join('')}
+    </div>
     ${coverageHtml(r)}
     <img class="cardimg" id="cardImg" alt="Kartu vonis ${esc(r.symbol)} siap dibagikan">
     <button class="share" id="shareCardBtn" type="button">🖼️ Bagikan Kartu Vonis (WhatsApp / Telegram / X)</button>
@@ -248,8 +373,30 @@ function render(r){
       <ul>${(r.limits || []).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>
     <p class="note">Skor dihitung Cek Dulu dari data onchain CoinGecko (likuiditas, umur pool,
       mint/freeze authority, konsentrasi holder, tekanan jual, GT Score).
-      Vonis hijau bukan jaminan untung — ini saringan awal, bukan nasihat keuangan.</p>`;
+      Vonis hijau bukan jaminan untung — ini saringan awal, bukan nasihat keuangan.</p>
+    </div>`;
   $('result').style.display = 'block';
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const arc = $('result').querySelector('.arc');
+    if (arc) arc.setAttribute('stroke-dasharray', arc.dataset.filled);
+    const numEl = $('result').querySelector('[data-score]');
+    if (numEl) {
+      const target = Number(numEl.dataset.score);
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) numEl.textContent = target;
+      else {
+        const t0 = performance.now(), dur = 1250;
+        const tick = (t) => {
+          const k = Math.min(1, (t - t0) / dur);
+          numEl.textContent = Math.round(target * (1 - Math.pow(1 - k, 4)));
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }
+    const bar = $('result').querySelector('.coverage .bar i');
+    if (bar) bar.style.width = bar.dataset.w + '%';
+  }));
   window.scrollTo({ top: Math.max(0, $('result').getBoundingClientRect().top + window.scrollY - 14), behavior:'smooth' });
   $('shareBtn').addEventListener('click', share);
   drawCard(r).then((blob) => {
@@ -272,7 +419,7 @@ function coverageHtml(r){
   return `<div class="coverage">
     <p><b>Kelengkapan data: ${c.knownChecks} dari ${c.totalChecks} pemeriksaan</b>
       (${c.availablePoints}/${c.totalPoints} poin data · keyakinan ${esc(c.confidence)})</p>
-    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="bar"><i data-w="${pct}"></i></div>
     <p>Skor diskalakan hanya dari data yang ada.${missing}${capped}</p>
   </div>`;
 }
