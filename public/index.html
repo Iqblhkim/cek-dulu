@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cek Dulu — Cek Token Solana Sebelum Beli</title>
+<meta name="description" content="Tempel contract address atau link DexScreener/Jupiter/pump.fun token Solana, dapat vonis sederhana hijau, kuning, atau merah dalam bahasa Indonesia. Data onchain oleh CoinGecko.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<style>
+  :root{
+    --bg:#0b1020; --card:#151b31; --card2:#1b2340; --text:#f2f5ff; --muted:#9aa7c7;
+    --line:#263056; --accent:#8be04e; --accent2:#38bdf8;
+    --aman:#22c55e; --waspada:#f59e0b; --bahaya:#ef4444;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text);
+    background:radial-gradient(900px 500px at 80% -10%, #1d2a52 0%, transparent 60%),
+               radial-gradient(700px 420px at -10% 10%, #123524 0%, transparent 55%), var(--bg);
+    min-height:100dvh;}
+  .wrap{max-width:560px; margin:0 auto; padding:20px 16px 40px}
+  header{text-align:center; padding:14px 0 6px}
+  .logo{font-size:44px; line-height:1}
+  h1{margin:8px 0 4px; font-size:34px; letter-spacing:-.5px}
+  h1 .g{color:var(--accent)}
+  .tag{color:var(--muted); margin:0 8px; font-size:15px; line-height:1.45}
+  .demo-banner{display:none; margin:16px 0 0; padding:10px 14px; border:1px dashed var(--waspada);
+    border-radius:12px; color:#fcd9a0; background:rgba(245,158,11,.08); font-size:13.5px; text-align:center}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:16px; margin-top:16px; box-shadow:0 12px 32px rgba(0,0,0,.35)}
+  label{font-size:13px; color:var(--muted); display:block; margin-bottom:8px}
+  .row{display:flex; gap:8px}
+  input{flex:1; min-width:0; padding:14px; border-radius:12px; border:1px solid var(--line);
+    background:#0d1327; color:var(--text); font-size:15px; outline:none}
+  input:focus{border-color:var(--accent2)}
+  button{border:0; border-radius:12px; padding:14px 18px; font-size:15px; font-weight:700; cursor:pointer}
+  .btn-main{background:linear-gradient(135deg,var(--accent),#4ade80); color:#0a1a05; flex:0 0 auto}
+  .btn-main:active{transform:scale(.98)}
+  .btn-ghost{background:#0d1327; color:var(--muted); border:1px solid var(--line); padding:14px 12px; font-weight:600}
+  .examples{margin-top:14px}
+  .examples p{margin:0 0 8px; font-size:13px; color:var(--muted)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{background:#0d1327; border:1px solid var(--line); color:var(--text); padding:9px 13px;
+    border-radius:999px; font-size:13.5px; font-weight:600; cursor:pointer}
+  .chip:active{transform:scale(.97)}
+  .chip .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; vertical-align:1px}
+  .error{display:none; margin-top:14px; padding:12px 14px; border-radius:12px; font-size:14px; line-height:1.5;
+    background:rgba(239,68,68,.1); border:1px solid rgba(239,68,68,.45); color:#fecaca}
+  .loading{display:none; text-align:center; padding:26px 0 8px; color:var(--muted); font-size:14.5px}
+  .spinner{width:38px; height:38px; margin:0 auto 12px; border-radius:50%;
+    border:4px solid var(--line); border-top-color:var(--accent); animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #result{display:none}
+  .verdict{display:flex; gap:16px; align-items:center}
+  .ring{position:relative; width:104px; height:104px; flex:0 0 auto}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center}
+  .ring .num b{font-size:32px; line-height:1}
+  .ring .num span{font-size:10.5px; color:var(--muted); margin-top:3px}
+  .v-emoji{font-size:30px}
+  .v-label{font-size:23px; font-weight:800; margin:2px 0 4px; line-height:1.15}
+  .v-token{color:var(--muted); font-size:14px; line-height:1.45; word-break:break-word}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px}
+  .stat{background:#0d1327; border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center}
+  .stat b{display:block; font-size:15px; margin-top:2px}
+  .stat span{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
+  .up{color:#4ade80}.down{color:#f87171}
+  h2{font-size:16px; margin:20px 0 10px}
+  .check{display:flex; gap:11px; padding:11px 0; border-top:1px solid var(--line)}
+  .check:first-of-type{border-top:0}
+  .check .ic{font-size:18px; flex:0 0 auto; margin-top:1px}
+  .check b{font-size:14.5px; display:block}
+  .check p{margin:3px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5}
+  .hint{color:var(--muted); font-size:12.5px; line-height:1.55; margin:9px 2px 0}
+  .hint b{color:var(--text)}
+  .coverage{margin-top:14px; background:#0d1327; border:1px solid var(--line); border-radius:12px; padding:11px 13px}
+  .coverage .bar{height:8px; border-radius:99px; background:var(--line); overflow:hidden; margin:8px 0}
+  .coverage .bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--accent2),var(--accent))}
+  .coverage p{margin:0; font-size:13px; color:var(--muted); line-height:1.55}
+  .coverage p b{color:var(--text)}
+  details.limits{margin-top:14px; border:1px solid var(--line); border-radius:12px; padding:11px 13px; background:#0d1327}
+  details.limits summary{cursor:pointer; font-size:13.5px; font-weight:700}
+  details.limits li{color:var(--muted); font-size:13px; line-height:1.55; margin:7px 0}
+  .cardimg{width:100%; border-radius:14px; border:1px solid var(--line); margin-top:16px; display:block}
+  .share{width:100%; margin-top:18px; background:linear-gradient(135deg,var(--accent2),#818cf8); color:#06121f}
+  .share2{width:100%; margin-top:9px; background:#0d1327; color:var(--text); border:1px solid var(--line)}
+  .note{color:var(--muted); font-size:12.5px; line-height:1.55; margin-top:14px}
+  .history{margin-top:18px}
+  .history button{display:block; width:100%; text-align:left; background:none; color:var(--muted);
+    padding:9px 2px; font-size:13.5px; font-weight:500; border-top:1px solid var(--line); border-radius:0}
+  footer{text-align:center; color:var(--muted); font-size:12.5px; line-height:1.7; margin-top:26px}
+  footer a{color:var(--accent); text-decoration:none; font-weight:600}
+  .cg{display:inline-flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--line);
+    border-radius:999px; padding:7px 14px; margin-bottom:10px}
+  .cg i{width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #b7f07a, #4c9a2a);
+    display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🛡️</div>
+    <h1>Cek <span class="g">Dulu</span></h1>
+    <p class="tag">Sebelum beli token Solana, cek dulu.<br>
+      Tempel contract address atau link tokennya, kami kasih vonis sederhana:
+      <b style="color:var(--aman)">hijau</b>, <b style="color:var(--waspada)">kuning</b>, atau
+      <b style="color:var(--bahaya)">merah</b> — tanpa jargon.</p>
+    <div class="demo-banner" id="demoBanner">🧪 Mode demo: contoh token di bawah memakai data contoh.
+      Data asli CoinGecko aktif setelah API key terpasang di server.</div>
+  </header>
+
+  <section class="card">
+    <label for="addr">Contract address atau link token Solana</label>
+    <div class="row">
+      <input id="addr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Alamat token, atau link DexScreener / pump.fun / …">
+      <button class="btn-ghost" id="pasteBtn" type="button">Tempel</button>
+    </div>
+    <p class="hint">Dapat link dari grup? Tempel saja apa adanya — kami kenali link
+      <b>DexScreener</b>, <b>Jupiter</b>, <b>pump.fun</b>, <b>Birdeye</b>, dan <b>Solscan</b>,
+      bahkan teks chat yang mengandung alamat token.</p>
+    <button class="btn-main" id="checkBtn" type="button" style="width:100%; margin-top:10px">🔍 Cek Token</button>
+    <div class="examples">
+      <p id="examplesNote">Belum punya alamat? Coba contoh ini:</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="error" id="error"></div>
+    <div class="loading" id="loading"><div class="spinner"></div>Mengambil data onchain dari CoinGecko…</div>
+  </section>
+
+  <section class="card" id="result" aria-live="polite"></section>
+
+  <section class="history" id="history"></section>
+
+  <footer>
+    <div class="cg"><i></i> Data onchain oleh <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></div>
+    <div>Skor dan vonis adalah hitungan Cek Dulu dari data CoinGecko, bukan penilaian resmi CoinGecko.<br>
+    Ini alat bantu cek, <b>bukan nasihat keuangan</b>. Selalu riset sendiri sebelum membeli.</div>
+  </footer>
+</div>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS = { aman:'#22c55e', waspada:'#f59e0b', bahaya:'#ef4444' };
+const EMOJI = { aman:'🟢', waspada:'🟡', bahaya:'🔴' };
+const ICONS = { ok:'✅', warn:'⚠️', bad:'⛔', unknown:'❔' };
+let lastResult = null;
+let lastCardBlob = null;
+
+function fmtPrice(p){
+  if (p == null) return '—';
+  if (p >= 1) return '$' + p.toLocaleString('id-ID', {maximumFractionDigits:2});
+  if (p >= 0.01) return '$' + p.toFixed(4).replace('.', ',');
+  return '$' + p.toPrecision(2).replace('.', ',');
+}
+
+async function api(path){
+  const res = await fetch(path);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || 'Terjadi kesalahan. Coba lagi.');
+  return body;
+}
+
+async function loadExamples(){
+  let list = [], note = '';
+  try { const r = await api('/api/examples'); list = r.examples || []; note = r.note || ''; } catch {}
+  if (!list.length) list = [
+    {id:'aman', name:'KopiKoin (contoh demo)', symbol:'KOPI', address:'KopiKoinDemo1111111111111111111111111111111'},
+    {id:'waspada', name:'BecakToken (contoh demo)', symbol:'BCK', address:'BecakTokenDemo22222222222222222222222222222'},
+    {id:'bahaya', name:'MoonRug (contoh demo)', symbol:'RUGX', address:'MoonRugDemo33333333333333333333333333333333'},
+  ];
+  if (note) $('examplesNote').textContent = note;
+  $('chips').innerHTML = list.map((e) =>
+    `<button class="chip" data-addr="${esc(e.address)}"><span class="dot" style="background:${COLORS[e.id] || '#888'}"></span>${esc(e.symbol)} · ${esc(e.name.replace(' (contoh demo)',''))}</button>`
+  ).join('');
+  document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
+    $('addr').value = c.dataset.addr; check();
+  }));
+}
+
+async function loadMode(){
+  try { const h = await api('/api/health'); if (h.mode === 'demo') $('demoBanner').style.display = 'block'; }
+  catch { $('demoBanner').style.display = 'block'; }
+}
+
+function renderHistory(){
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem('cekDuluHistory') || '[]'); } catch {}
+  if (!items.length) { $('history').innerHTML = ''; return; }
+  $('history').innerHTML = '<h2 style="margin-bottom:2px">Terakhir dicek</h2>' + items.map((i) =>
+    `<button data-addr="${esc(i.address)}">${EMOJI[i.verdict] || ''} ${esc(i.symbol)} — skor ${i.score}/100 · ${esc(i.address.slice(0,6))}…${esc(i.address.slice(-4))}</button>`
+  ).join('');
+  document.querySelectorAll('#history button').forEach((b) => b.addEventListener('click', () => {
+    $('addr').value = b.dataset.addr; check();
+  }));
+}
+
+function saveHistory(r){
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem('cekDuluHistory') || '[]'); } catch {}
+  items = items.filter((i) => i.address !== r.address);
+  items.unshift({ address:r.address, symbol:r.symbol, score:r.score, verdict:r.verdict });
+  localStorage.setItem('cekDuluHistory', JSON.stringify(items.slice(0, 5)));
+  renderHistory();
+}
+
+function render(r){
+  lastResult = r;
+  const color = COLORS[r.verdict];
+  const circ = 2 * Math.PI * 45;
+  const filled = circ * (r.score / 100);
+  const change = r.priceChange24hPct;
+  $('result').innerHTML = `
+    <div class="verdict">
+      <div class="ring">
+        <svg width="104" height="104" viewBox="0 0 104 104">
+          <circle cx="52" cy="52" r="45" fill="none" stroke="#263056" stroke-width="9"/>
+          <circle cx="52" cy="52" r="45" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round"
+                  stroke-dasharray="${filled} ${circ}"/>
+        </svg>
+        <div class="num"><b>${r.score}</b><span>dari 100</span></div>
+      </div>
+      <div>
+        <div class="v-emoji">${EMOJI[r.verdict]}</div>
+        <div class="v-label" style="color:${color}">${esc(r.label)}</div>
+        <div class="v-token"><b style="color:var(--text)">${esc(r.name)}</b> (${esc(r.symbol)})<br>
+          ${esc(r.address.slice(0,8))}…${esc(r.address.slice(-6))}${r.demo ? ' · <b>data demo</b>' : ''}
+          ${r.inputSource && r.inputSource !== 'alamat' ? `<br>📎 Diterjemahkan dari link ${esc(r.inputSource)}` : ''}</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Harga</span><b>${fmtPrice(r.priceUsd)}</b></div>
+      <div class="stat"><span>24 jam</span><b class="${change == null ? '' : change >= 0 ? 'up' : 'down'}">${
+        change == null ? '—' : (change >= 0 ? '▲ +' : '▼ ') + change.toFixed(1).replace('.', ',') + '%'}</b></div>
+      <div class="stat"><span>Holder</span><b>${r.holderCount == null ? '—' : r.holderCount.toLocaleString('id-ID')}</b></div>
+    </div>
+    <h2>Kenapa vonisnya begitu?</h2>
+    ${r.checks.map((c) => `
+      <div class="check"><div class="ic">${ICONS[c.status] || '❔'}</div>
+        <div><b>${esc(c.title)}</b><p>${esc(c.detail)}</p></div></div>`).join('')}
+    ${coverageHtml(r)}
+    <img class="cardimg" id="cardImg" alt="Kartu vonis ${esc(r.symbol)} siap dibagikan">
+    <button class="share" id="shareCardBtn" type="button">🖼️ Bagikan Kartu Vonis (WhatsApp / Telegram / X)</button>
+    <button class="share2" id="shareBtn" type="button">📋 Salin Teks Hasil</button>
+    <details class="limits"><summary>⚠️ Batas skor ini — baca sebelum percaya vonisnya</summary>
+      <ul>${(r.limits || []).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>
+    <p class="note">Skor dihitung Cek Dulu dari data onchain CoinGecko (likuiditas, umur pool,
+      mint/freeze authority, konsentrasi holder, tekanan jual, GT Score).
+      Vonis hijau bukan jaminan untung — ini saringan awal, bukan nasihat keuangan.</p>`;
+  $('result').style.display = 'block';
+  window.scrollTo({ top: Math.max(0, $('result').getBoundingClientRect().top + window.scrollY - 14), behavior:'smooth' });
+  $('shareBtn').addEventListener('click', share);
+  drawCard(r).then((blob) => {
+    if (!blob) return;
+    lastCardBlob = blob;
+    $('cardImg').src = URL.createObjectURL(blob);
+  });
+  $('shareCardBtn').addEventListener('click', shareCard);
+}
+
+function coverageHtml(r){
+  const c = r.coverage;
+  if (!c) return '';
+  const pct = Math.round((c.availablePoints / c.totalPoints) * 100);
+  const missing = c.missing && c.missing.length
+    ? ` Data yang <b>tidak tersedia</b>: ${c.missing.map(esc).join(', ')} — dikeluarkan dari skor, tidak dikarang.`
+    : ' Semua pemeriksaan punya data.';
+  const capped = r.capped
+    ? ' <b>Skor tinggi tapi data belum cukup, jadi vonis hijau ditahan.</b>' : '';
+  return `<div class="coverage">
+    <p><b>Kelengkapan data: ${c.knownChecks} dari ${c.totalChecks} pemeriksaan</b>
+      (${c.availablePoints}/${c.totalPoints} poin data · keyakinan ${esc(c.confidence)})</p>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <p>Skor diskalakan hanya dari data yang ada.${missing}${capped}</p>
+  </div>`;
+}
+
+/* Kartu vonis visual 1200x630 (rasio kartu X, enak diteruskan di
+   WhatsApp/Telegram). Digambar lokal dengan canvas, tanpa server. */
+function drawCard(r){
+  return new Promise((resolve) => {
+    const W = 1200, H = 630;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d');
+    const color = COLORS[r.verdict];
+    const bg = x.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#131c38'); bg.addColorStop(0.55, '#0b1020'); bg.addColorStop(1, '#0e2a1a');
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    x.fillStyle = color; x.fillRect(0, 0, W, 14);
+    const font = (w, px) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+    // Header merek
+    x.textBaseline = 'alphabetic';
+    x.font = font(400, 54); x.fillText('🛡️', 56, 96);
+    x.font = font(800, 52); x.fillStyle = '#f2f5ff';
+    x.fillText('Cek ', 132, 96);
+    const wCek = x.measureText('Cek ').width;
+    x.fillStyle = '#8be04e'; x.fillText('Dulu', 132 + wCek, 96);
+    x.font = font(600, 27); x.fillStyle = '#9aa7c7';
+    x.fillText('Cek token Solana sebelum beli', 134, 138);
+    x.textAlign = 'right';
+    x.font = font(600, 25); x.fillStyle = '#9aa7c7';
+    x.fillText(new Date(r.checkedAt || Date.now()).toLocaleDateString('id-ID',
+      { day:'numeric', month:'long', year:'numeric' }), W - 56, 92);
+    x.textAlign = 'left';
+    // Cincin skor
+    const cx = 215, cy = 360, rad = 128;
+    x.lineWidth = 26; x.lineCap = 'round';
+    x.strokeStyle = '#263056';
+    x.beginPath(); x.arc(cx, cy, rad, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = color;
+    x.beginPath(); x.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (r.score / 100)); x.stroke();
+    x.textAlign = 'center';
+    x.fillStyle = '#f2f5ff'; x.font = font(800, 104);
+    x.fillText(String(r.score), cx, cy + 30);
+    x.fillStyle = '#9aa7c7'; x.font = font(600, 27);
+    x.fillText('dari 100', cx, cy + 72);
+    x.textAlign = 'left';
+    // Vonis + token
+    const tx = 420;
+    x.font = font(400, 58); x.fillText(EMOJI[r.verdict], tx, 268);
+    x.font = font(800, 64); x.fillStyle = color;
+    x.fillText(r.label, tx + 84, 272);
+    x.fillStyle = '#f2f5ff'; x.font = font(700, 40);
+    const nameLine = `${r.name} (${r.symbol})`;
+    x.fillText(nameLine.length > 34 ? nameLine.slice(0, 33) + '…' : nameLine, tx, 332);
+    x.fillStyle = '#9aa7c7'; x.font = font(500, 27);
+    x.fillText(r.address.slice(0, 10) + '…' + r.address.slice(-8) + (r.demo ? '  ·  data demo' : ''), tx, 374);
+    // Tiga alasan teratas: yang buruk dulu, lalu peringatan, lalu bagus
+    const order = { bad:0, warn:1, unknown:2, ok:3 };
+    const reasons = [...r.checks].sort((a, b) => order[a.status] - order[b.status]).slice(0, 3);
+    let ry = 438;
+    for (const c of reasons) {
+      x.font = font(400, 32); x.fillText(ICONS[c.status] || '❔', tx, ry);
+      x.fillStyle = '#e6ebff'; x.font = font(600, 31);
+      const t = c.title.length > 52 ? c.title.slice(0, 51) + '…' : c.title;
+      x.fillText(t, tx + 52, ry);
+      ry += 50;
+    }
+    // Footer atribusi + disclaimer + cakupan
+    x.fillStyle = '#9aa7c7'; x.font = font(500, 24);
+    const cov = r.coverage ? `Berdasarkan ${r.coverage.knownChecks}/${r.coverage.totalChecks} pemeriksaan · ` : '';
+    x.fillText(cov + 'Data onchain oleh CoinGecko · Skor hitungan Cek Dulu', 56, H - 62);
+    x.fillText('Bukan nasihat keuangan. Hijau bukan jaminan untung — riset sendiri.', 56, H - 26);
+    cv.toBlob((b) => resolve(b), 'image/png');
+  });
+}
+
+async function shareCard(){
+  const r = lastResult; if (!r) return;
+  const btn = $('shareCardBtn');
+  if (!lastCardBlob) lastCardBlob = await drawCard(r);
+  const file = new File([lastCardBlob], `cek-dulu-${r.symbol.toLowerCase()}-${r.score}.png`, { type:'image/png' });
+  const text = `${EMOJI[r.verdict]} ${r.name} (${r.symbol}) — ${r.label}, skor ${r.score}/100. ` +
+    `Dicek pakai Cek Dulu, data onchain CoinGecko. Bukan nasihat keuangan.`;
+  try {
+    if (navigator.canShare && navigator.canShare({ files:[file] })) {
+      await navigator.share({ title:'Cek Dulu', text, files:[file] });
+      return;
+    }
+    throw new Error('no-file-share');
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(lastCardBlob);
+    a.download = file.name;
+    a.click();
+    btn.textContent = '✅ Kartu terunduh — kirim ke WhatsApp / Telegram / X';
+  }
+}
+
+async function share(){
+  const r = lastResult; if (!r) return;
+  const cov = r.coverage ? ` (${r.coverage.knownChecks}/${r.coverage.totalChecks} pemeriksaan)` : '';
+  const link = location.protocol.startsWith('http')
+    ? `\nCek sendiri: ${location.origin}${location.pathname}?q=${r.address}` : '';
+  const text = `${EMOJI[r.verdict]} Cek Dulu: ${r.name} (${r.symbol}) — ${r.label}, skor ${r.score}/100${cov}.\n` +
+    `Alamat: ${r.address}${link}\nData onchain oleh CoinGecko. Bukan nasihat keuangan.`;
+  try {
+    if (navigator.share) { await navigator.share({ title:'Cek Dulu', text }); return; }
+    throw new Error('no-share');
+  } catch {
+    try { await navigator.clipboard.writeText(text); $('shareBtn').textContent = '✅ Tersalin! Tempel di X / Telegram'; }
+    catch { $('shareBtn').textContent = 'Gagal menyalin — salin manual ya'; }
+  }
+}
+
+async function check(){
+  const input = $('addr').value.trim();
+  $('error').style.display = 'none';
+  if (!input) { showError('Tempel dulu contract address atau link tokennya, atau pilih contoh token di bawah.'); return; }
+  $('loading').style.display = 'block';
+  $('result').style.display = 'none';
+  $('checkBtn').disabled = true;
+  try {
+    const r = await api('/api/check?input=' + encodeURIComponent(input));
+    try { history.replaceState(null, '', '?q=' + encodeURIComponent(r.address)); } catch {}
+    $('loading').style.display = 'none'; // sembunyikan dulu agar posisi scroll hasil tidak bergeser
+    render(r); saveHistory(r);
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    $('loading').style.display = 'none';
+    $('checkBtn').disabled = false;
+  }
+}
+
+function showError(msg){
+  $('error').textContent = msg;
+  $('error').style.display = 'block';
+}
+
+$('checkBtn').addEventListener('click', check);
+$('addr').addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+$('pasteBtn').addEventListener('click', async () => {
+  try { $('addr').value = (await navigator.clipboard.readText()).trim(); $('addr').focus(); }
+  catch { showError('Browser tidak mengizinkan tempel otomatis. Tempel manual dengan tekan lama di kolom alamat.'); }
+});
+loadExamples(); loadMode(); renderHistory();
+// Deep link ?q=<alamat atau link> — hasil bagikan bisa dibuka langsung.
+const q = new URLSearchParams(location.search).get('q');
+if (q) { $('addr').value = q; check(); }
+</script>
+</body>
+</html>
