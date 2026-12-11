@@ -56,12 +56,19 @@ project; this codebase, UI, and CoinGecko integration are new.)
 1. User pastes a Solana contract address **or a DexScreener / Jupiter / pump.fun /
    Birdeye / Solscan link** (or taps a real example token). DexScreener pair links
    are resolved to the token mint via DexScreener's public API.
-2. The server proxy queries CoinGecko's onchain Solana endpoints (key stays server-side).
-3. Seven checks are scored 0–100 and translated into plain Indonesian:
+2. The server proxy queries CoinGecko's onchain Solana endpoints (key stays
+   server-side), plus two free public sources: **Solana RPC**
+   (`getAccountInfo` jsonParsed — token program, authorities, Token-2022
+   extensions) and the **RugCheck public report** (LP locked/burned %,
+   lockers + unlock dates, mutable metadata).
+3. Ten checks are scored 0–100 and translated into plain Indonesian:
    pool liquidity, pool age, mint authority, freeze authority,
-   top-10 holder concentration, 1-hour sell pressure, and GT Score.
-4. One verdict screen: score ring, price / 24h / holders, the seven reasons,
-   a **data-coverage bar** (how many of the 7 checks actually had data), and a
+   top-10 holder concentration, 1-hour sell pressure, GT Score,
+   **LP locked/burned**, **mutable metadata**, and **Token-2022 extensions**
+   (transfer fee/hook, permanent delegate, non-transferable, default-frozen).
+4. One verdict screen: score ring, price / 24h / holders, the ten reasons,
+   a **data-coverage bar** (how many of the 10 checks actually had data), an
+   **audit detail panel** (source + fetch timestamp + Solana slot per check), and a
    **shareable verdict card** (PNG) + copy-ready text for WhatsApp/Telegram/X.
    Results have deep links (`?q=<address>`) so a shared verdict reopens directly.
 
@@ -76,7 +83,7 @@ The score is a screening aid with known blind spots, stated in the UI itself:
 - **Coverage gate:** the score is scaled from the data that exists, so a token
   known only by its liquidity could scale to 100. To prevent that, a green
   verdict is **withheld when coverage is under 60/100 points** of checks, and
-  every result shows its coverage (e.g. "5 dari 7 pemeriksaan") and confidence.
+  every result shows its coverage (e.g. "8 dari 10 pemeriksaan") and confidence.
 - **Pool age ≠ token age:** age is measured on the most liquid pool. Old tokens
   (SOL, USDC) often have brand-new pools and lose points here — verified live
   on 11 Dec 2026 (top wSOL pool was 5 days old).
@@ -86,8 +93,13 @@ The score is a screening aid with known blind spots, stated in the UI itself:
 - **Stablecoins** (USDC/USDT) keep mint/freeze authority by design for
   compliance, so they score yellow. USDC is included as a live example
   precisely to teach this limit (47/100 Waspada on 11 Dec 2026).
-- The score does **not** check locked liquidity, wash trading, honeypot
-  behavior beyond authorities, or team reputation. Green means "passed the
+- **LP lock / metadata** come from RugCheck's public report and can lag or
+  miss pools/lockers; tokens with no RugCheck market (SOL, USDC) show LP as
+  "data kosong" and are not punished for it. Token-2022 extensions come
+  straight from Solana RPC; regulated stablecoins legitimately use some of
+  them (permanent delegate, close authority) for compliance.
+- The score does **not** check wash trading, insider/bundler networks, or
+  team reputation. Green means "passed the
   first screen", never "guaranteed safe or profitable".
 
 ## How CoinGecko API is used

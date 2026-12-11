@@ -238,11 +238,11 @@
       <div class="chips" id="chips"></div>
     </div>
     <div class="error" id="error"></div>
-    <div class="loading" id="loading"><div class="spinner"></div>Mengambil data onchain dari CoinGecko…</div>
+    <div class="loading" id="loading"><div class="spinner"></div>Mengambil data CoinGecko + Solana RPC + RugCheck…</div>
   </section>
 
   <section class="features rise d3" aria-label="Keunggulan Cek Dulu">
-    <div class="feature"><span class="fi">🧭</span><b>7 pemeriksaan</b><span>Likuiditas sampai konsentrasi holder</span></div>
+    <div class="feature"><span class="fi">🧭</span><b>10 pemeriksaan</b><span>LP lock, metadata, Token-2022, holder</span></div>
     <div class="feature"><span class="fi">💬</span><b>Bahasa santai</b><span>Alasan jelas, bukan istilah teknis</span></div>
     <div class="feature"><span class="fi">🖼️</span><b>Kartu vonis</b><span>Siap diteruskan ke grup WA/Telegram</span></div>
   </section>
@@ -252,7 +252,7 @@
   <section class="history" id="history"></section>
 
   <footer>
-    <div class="cg"><i></i> Data onchain oleh <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></div>
+    <div class="cg"><i></i> Data onchain oleh <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · Solana RPC · RugCheck</div>
     <div>Skor dan vonis adalah hitungan Cek Dulu dari data CoinGecko, bukan penilaian resmi CoinGecko.<br>
     Ini alat bantu cek, <b>bukan nasihat keuangan</b>. Selalu riset sendiri sebelum membeli.</div>
   </footer>
@@ -366,13 +366,14 @@ function render(r){
         <div><b>${esc(c.title)}</b><p>${esc(c.detail)}</p></div></div>`).join('')}
     </div>
     ${coverageHtml(r)}
+    ${auditHtml(r)}
     <img class="cardimg" id="cardImg" alt="Kartu vonis ${esc(r.symbol)} siap dibagikan">
     <button class="share" id="shareCardBtn" type="button">🖼️ Bagikan Kartu Vonis (WhatsApp / Telegram / X)</button>
     <button class="share2" id="shareBtn" type="button">📋 Salin Teks Hasil</button>
     <details class="limits"><summary>⚠️ Batas skor ini — baca sebelum percaya vonisnya</summary>
       <ul>${(r.limits || []).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>
-    <p class="note">Skor dihitung Cek Dulu dari data onchain CoinGecko (likuiditas, umur pool,
-      mint/freeze authority, konsentrasi holder, tekanan jual, GT Score).
+    <p class="note">Skor dihitung Cek Dulu dari CoinGecko (likuiditas, pool, holder, GT Score),
+      Solana RPC publik (program/ekstensi Token-2022), dan RugCheck (LP lock, metadata).
       Vonis hijau bukan jaminan untung — ini saringan awal, bukan nasihat keuangan.</p>
     </div>`;
   $('result').style.display = 'block';
@@ -405,6 +406,29 @@ function render(r){
     $('cardImg').src = URL.createObjectURL(blob);
   });
   $('shareCardBtn').addEventListener('click', shareCard);
+}
+
+function auditHtml(r){
+  const a = r.audit;
+  if (!a) return '';
+  const when = a.fetchedAt ? new Date(a.fetchedAt).toLocaleString('id-ID',
+    { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit', second:'2-digit' }) + ' WIB' : '—';
+  const rows = (a.sources || []).map((s) => `<li>${s.url
+    ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:700">${esc(s.name)} ↗</a>`
+    : `<b>${esc(s.name)}</b>`} — ${esc(s.detail || '')}</li>`).join('');
+  const lockers = (a.lockers || []).length
+    ? `<p style="margin:8px 0 0">🔒 Locker: ${a.lockers.map((l) =>
+        esc(l.type) + (l.unlockDate ? ' (unlock ' + esc(l.unlockDate.slice(0,10)) + ')' : '')).join(' · ')}</p>` : '';
+  const risks = (a.rugRisks || []).length
+    ? `<p style="margin:8px 0 0">🚩 Flag RugCheck: ${a.rugRisks.map((x) => esc(x.name)).join(' · ')}</p>` : '';
+  return `<details class="limits" open><summary>🔎 Detail audit — sumber &amp; waktu ambil data</summary>
+    <p style="color:var(--muted);font-size:13px;line-height:1.6;margin:9px 0 0">
+      Diambil <b style="color:var(--text)">${esc(when)}</b>${a.slot ? ' · slot Solana ' + Number(a.slot).toLocaleString('id-ID') : ''}
+      · Program: <b style="color:var(--text)">${a.isToken2022 === true ? 'Token-2022' : a.isToken2022 === false ? 'SPL klasik' : 'tidak diketahui'}</b>
+      · LP terkunci: <b style="color:var(--text)">${a.lpLockedPct == null ? 'data kosong' : a.lpLockedPct.toFixed(1).replace('.', ',') + '%'}</b>
+      · Metadata: <b style="color:var(--text)">${a.metadataMutable == null ? 'data kosong' : a.metadataMutable ? 'bisa diubah' : 'terkunci'}</b></p>
+    ${lockers}${risks}
+    <ul>${rows}</ul></details>`;
 }
 
 function coverageHtml(r){
@@ -500,7 +524,7 @@ async function shareCard(){
   if (!lastCardBlob) lastCardBlob = await drawCard(r);
   const file = new File([lastCardBlob], `cek-dulu-${r.symbol.toLowerCase()}-${r.score}.png`, { type:'image/png' });
   const text = `${EMOJI[r.verdict]} ${r.name} (${r.symbol}) — ${r.label}, skor ${r.score}/100. ` +
-    `Dicek pakai Cek Dulu, data onchain CoinGecko. Bukan nasihat keuangan.`;
+    `Dicek pakai Cek Dulu (CoinGecko + Solana RPC + RugCheck). Bukan nasihat keuangan.`;
   try {
     if (navigator.canShare && navigator.canShare({ files:[file] })) {
       await navigator.share({ title:'Cek Dulu', text, files:[file] });
