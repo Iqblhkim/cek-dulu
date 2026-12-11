@@ -18,6 +18,7 @@ try {
 
 const { checkInput, examples, mode } = require('./lib/handler');
 const brandAssets = require('./lib/brand-assets');
+const telegramWebhook = require('./api/telegram');
 const BRAND_ROUTES = { '/logo.png': 'logo', '/apple-touch-icon.png': 'apple-touch-icon', '/favicon-32.png': 'favicon-32' };
 
 const PORT = process.env.PORT || 3000;
@@ -47,6 +48,18 @@ const server = http.createServer(async (req, res) => {
     const buf = Buffer.from(brandAssets[brand], 'base64');
     res.writeHead(200, { 'content-type': 'image/png', 'content-length': buf.length, 'cache-control': 'public, max-age=86400, immutable' });
     return res.end(buf);
+  }
+  if (url.pathname === '/api/telegram') {
+    // Adaptor Node http -> handler gaya Vercel (res.status().json(), req.body).
+    let raw = '';
+    req.on('data', (c) => { raw += c; if (raw.length > 100000) req.destroy(); });
+    req.on('end', async () => {
+      try { req.body = raw ? JSON.parse(raw) : {}; } catch { req.body = null; }
+      res.status = (code) => { res.statusCode = code; return res; };
+      res.json = (body) => json(res, res.statusCode || 200, body);
+      await telegramWebhook(req, res);
+    });
+    return;
   }
   if (url.pathname === '/api/health') return json(res, 200, { ok: true, mode: mode() });
   if (url.pathname === '/api/examples') return json(res, 200, examples());
