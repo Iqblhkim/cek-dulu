@@ -14,6 +14,7 @@
  * jadi token tidak pernah perlu dikirim/ditampilkan di luar Vercel.
  */
 const { handleUpdate } = require('../lib/telegram');
+const analytics = require('../lib/analytics');
 
 const WEBHOOK_URL = 'https://cek-dulu-two.vercel.app/api/telegram';
 
@@ -121,6 +122,12 @@ module.exports = async (req, res) => {
     if (chatId != null) {
       // Indikator "mengetik…" selagi data diambil (best-effort).
       tg(token, 'sendChatAction', { chat_id: chatId, action: 'typing' }).catch(() => {});
+    }
+    // Hitung penggunaan bot per hari (tanpa menyimpan isi pesan/chat id).
+    if (chatId != null) {
+      analytics.count('bot_message');
+      const txt = String((update.message && update.message.text) || '');
+      if (/^\/cek\b/.test(txt) || /[1-9A-HJ-NP-Za-km-z]{32,44}/.test(txt)) analytics.count('bot_check');
     }
     const out = await handleUpdate(update);
     if (out) {

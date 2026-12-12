@@ -598,5 +598,9 @@ loadExamples(); loadMode(); renderHistory();
 const q = new URLSearchParams(location.search).get('q');
 if (q) { $('addr').value = q; check(); }
 </script>
+<!-- Analytics privasi-aman: Vercel Web Analytics (tanpa cookie) + counter pageview sederhana tanpa data pribadi -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>try{navigator.sendBeacon&&navigator.sendBeacon('/api/stats',new Blob([JSON.stringify({e:'pageview'})],{type:'application/json'}))}catch(e){}</script>
 </body>
 </html>
