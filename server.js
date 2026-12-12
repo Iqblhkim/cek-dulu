@@ -19,6 +19,7 @@ try {
 const { checkInput, examples, mode, EXAMPLES_CACHE_CONTROL } = require('./lib/handler');
 const brandAssets = require('./lib/brand-assets');
 const telegramWebhook = require('./api/telegram');
+const statsHandler = require('./api/stats');
 const BRAND_ROUTES = { '/logo.png': 'logo', '/apple-touch-icon.png': 'apple-touch-icon', '/favicon-32.png': 'favicon-32' };
 
 const PORT = process.env.PORT || 3000;
@@ -58,6 +59,17 @@ const server = http.createServer(async (req, res) => {
       res.status = (code) => { res.statusCode = code; return res; };
       res.json = (body) => json(res, res.statusCode || 200, body);
       await telegramWebhook(req, res);
+    });
+    return;
+  }
+  if (url.pathname === '/api/stats') {
+    let raw = '';
+    req.on('data', (c) => { raw += c; if (raw.length > 10000) req.destroy(); });
+    req.on('end', async () => {
+      try { req.body = raw ? JSON.parse(raw) : {}; } catch { req.body = null; }
+      res.status = (code) => { res.statusCode = code; return res; };
+      res.json = (body) => json(res, res.statusCode || 200, body);
+      await statsHandler(req, res);
     });
     return;
   }
