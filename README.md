@@ -1,6 +1,6 @@
 # 🛡️ Cek Dulu AI Wallet Bodyguard — Cek Sebelum Sign
 
-**Paste a token, link, wallet, or suspicious chat — get the risk explained in plain Indonesian before you connect, sign, claim, or transfer.**
+**Paste a token, link, wallet, X account, or suspicious chat — get the risk explained in plain Indonesian before you connect, sign, claim, or transfer. Wallet checks include public transaction history; X checks include archived username-change history.**
 
 Indonesia has one of the largest retail crypto communities in the world, and most new
 buyers meet tokens through Telegram/X hype with zero safety checks. Existing token
@@ -10,11 +10,22 @@ paste a Solana contract address, get one verdict screen — 🟢 Relatif Aman /
 
 ## AI Wallet Bodyguard MVP
 
-The same input now auto-detects four object types:
+The same input now auto-detects five object types:
 
 - **Solana token/link** — the original 10-check onchain audit.
 - **Claim/airdrop link** — lookalike-brand domains, shorteners, risky TLDs, non-HTTPS, punycode, IP hosts, and claim/connect paths.
-- **Wallet** — Solana/EVM format and burn-address checks; unknown Solana mints fall back to a limited wallet view. Approval history is explicitly not covered yet.
+- **Wallet + transaction history** — Solana/EVM format and burn-address checks,
+  plus the latest public transactions: Solana via the official public
+  JSON-RPC (`getSignaturesForAddress`), Ethereum via the public Blockscout
+  indexer API (other EVM chains are not read and are labeled as such).
+  Unknown Solana mints fall back to the wallet view. Approval history is
+  explicitly not covered yet.
+- **X account + username history** — paste `@username` or an x.com profile/status
+  link to see archived former usernames and how many changes were observed,
+  from the third-party public archive memory.lol (no X scraping; X offers no
+  official username-history API). Public archive access is limited, so
+  "no record" is never presented as "never changed name" and counts are
+  labeled as observed minimums.
 - **Chat/DM text** — seed/private-key and OTP/PIN requests, APK installs, guaranteed-profit claims, urgency, fake admin/support, transfer-first and connect/sign/claim pressure.
 
 Every result returns a score, Indonesian reasons, a plain-language summary,
