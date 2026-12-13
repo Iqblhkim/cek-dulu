@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cek Dulu — Cek Token Solana Sebelum Beli</title>
-<meta name="description" content="Tempel contract address atau link DexScreener/Jupiter/pump.fun token Solana, dapat vonis sederhana hijau, kuning, atau merah dalam bahasa Indonesia. Data onchain oleh CoinGecko.">
+<title>Cek Dulu AI Wallet Bodyguard — Cek Sebelum Sign</title>
+<meta name="description" content="Tempel token, link, wallet, atau chat mencurigakan. Cek Dulu menjelaskan risiko dalam Bahasa Indonesia sebelum kamu connect wallet, sign, claim, atau transfer.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#060a13">
-<meta property="og:title" content="Cek Dulu — Cek Token Solana Sebelum Beli">
-<meta property="og:description" content="Tempel link token Solana dari grup, dapat vonis hijau/kuning/merah dalam bahasa Indonesia.">
+<meta property="og:title" content="Cek Dulu AI Wallet Bodyguard">
+<meta property="og:description" content="Tempel apa saja sebelum sign. Risiko dijelaskan sederhana dalam Bahasa Indonesia.">
 <meta property="og:image" content="/logo.png">
 <style>
   :root{
@@ -73,11 +73,11 @@
   .search-card{padding:22px}
   label{font-size:13px;font-weight:700;color:#c7d4f2;display:block;margin-bottom:10px;letter-spacing:.01em}
   .row{display:flex;gap:9px}
-  input{flex:1;min-width:0;padding:16px 16px;border-radius:16px;border:1.5px solid var(--line);
+  textarea{flex:1;resize:vertical;min-height:58px;font-family:inherit;line-height:1.45;min-width:0;padding:16px 16px;border-radius:16px;border:1.5px solid var(--line);
     background:rgba(6,10,19,.66);color:var(--text);font-size:15px;outline:none;letter-spacing:.01em;
     transition:border-color .35s var(--ease),box-shadow .45s var(--ease),background .35s var(--ease)}
-  input::placeholder{color:#63749c}
-  input:focus{border-color:rgba(69,195,247,.75);background:rgba(6,10,19,.85);box-shadow:0 0 0 4px rgba(69,195,247,.14),0 10px 26px -12px rgba(69,195,247,.45)}
+  textarea::placeholder{color:#63749c}
+  textarea:focus{border-color:rgba(69,195,247,.75);background:rgba(6,10,19,.85);box-shadow:0 0 0 4px rgba(69,195,247,.14),0 10px 26px -12px rgba(69,195,247,.45)}
   button{border:0;border-radius:16px;padding:15px 18px;font-size:15px;font-weight:740;cursor:pointer;
     font-family:inherit;letter-spacing:.005em;
     transition:transform .28s var(--ease),box-shadow .4s var(--ease),background .35s var(--ease),border-color .35s var(--ease),color .3s var(--ease),opacity .3s}
@@ -217,37 +217,41 @@
     <span class="live-badge"><i></i>Data onchain live</span>
   </div>
   <header class="rise d1">
-    <span class="eyebrow">Cek token Solana · Bahasa Indonesia</span>
-    <h1>Sebelum beli,<br><span class="g">cek dulu.</span></h1>
-    <p class="tag">Tempel alamat atau link token dari grup. Dalam hitungan detik kamu dapat vonis
-      <b style="color:var(--aman)">hijau</b>, <b style="color:var(--waspada)">kuning</b>, atau
-      <b style="color:var(--bahaya)">merah</b> — lengkap dengan alasannya, tanpa jargon.</p>
+    <span class="eyebrow">AI Wallet Bodyguard · Bahasa Indonesia</span>
+    <h1>Tempel apa saja<br><span class="g">sebelum sign.</span></h1>
+    <p class="tag">Token, link claim, wallet, atau chat mencurigakan. Cek Dulu menjelaskan risikonya
+      sebelum kamu <b>connect wallet, sign, claim, atau transfer</b> — tanpa jargon.</p>
     <div class="demo-banner" id="demoBanner">🧪 Mode demo: contoh token di bawah memakai data contoh.
       Data asli CoinGecko aktif setelah API key terpasang di server.</div>
   </header>
 
   <section class="card search-card rise d2">
-    <label for="addr">Contract address atau link token Solana</label>
+    <label for="addr">Token / link / wallet / chat mencurigakan</label>
     <div class="row">
-      <input id="addr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-             placeholder="Alamat token, atau link DexScreener / pump.fun / …">
+      <textarea id="addr" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="Tempel alamat token, link claim, wallet, atau isi chat mencurigakan…"></textarea>
       <button class="btn-ghost" id="pasteBtn" type="button">Tempel</button>
     </div>
-    <button class="btn-main" id="checkBtn" type="button">🔍 Cek Token Sekarang</button>
+    <button class="btn-main" id="checkBtn" type="button">🛡️ Cek Risiko Sekarang</button>
     <div class="sources" aria-label="Link yang dikenali">
-      <span>DexScreener</span><span>Jupiter</span><span>pump.fun</span><span>Birdeye</span><span>Solscan</span><span>Teks chat grup</span>
+      <span>Token Solana</span><span>Link claim</span><span>Wallet Solana/EVM</span><span>Chat scam</span><span>DexScreener</span><span>Jupiter</span>
     </div>
-    <p class="hint">Dapat link dari grup? Tempel saja apa adanya, tidak perlu cari contract address sendiri.</p>
+    <p class="hint">Dapat link/chat dari grup atau DM? Tempel apa adanya. Jangan connect wallet dulu.</p>
     <div class="examples">
       <p id="examplesNote">Belum punya alamat? Coba contoh ini:</p>
       <div class="chips" id="chips"></div>
+      <div class="chips" aria-label="Contoh bodyguard">
+        <button class="chip" data-input="https://phantom-claim-airdrop.xyz/connect">🔴 Link claim palsu</button>
+        <button class="chip" data-input="Admin support: kirim seed phrase sekarang juga, profit pasti 10x">🔴 Chat minta seed</button>
+        <button class="chip" data-input="0x0000000000000000000000000000000000000000">🟡 Wallet EVM</button>
+      </div>
     </div>
     <div class="error" id="error"></div>
-    <div class="loading" id="loading"><div class="spinner"></div>Mengambil data CoinGecko + Solana RPC + RugCheck…</div>
+    <div class="loading" id="loading"><div class="spinner"></div>Menganalisis pola risiko + data onchain bila token…</div>
   </section>
 
   <section class="features rise d3" aria-label="Keunggulan Cek Dulu">
-    <div class="feature"><span class="fi">🧭</span><b>10 pemeriksaan</b><span>LP lock, metadata, Token-2022, holder</span></div>
+    <div class="feature"><span class="fi">🧭</span><b>4 jenis input</b><span>Token, link, wallet, dan chat</span></div>
     <div class="feature"><span class="fi">💬</span><b>Bahasa santai</b><span>Alasan jelas, bukan istilah teknis</span></div>
     <div class="feature"><span class="fi">🖼️</span><b>Kartu vonis</b><span>Siap diteruskan ke grup WA/Telegram</span></div>
   </section>
@@ -299,7 +303,7 @@ async function loadExamples(){
   $('chips').innerHTML = list.map((e) =>
     `<button class="chip" data-addr="${esc(e.address)}"><span class="dot" style="background:${COLORS[e.id] || '#888'}"></span>${esc(e.symbol)} · ${esc(e.name.replace(' (contoh demo)',''))}</button>`
   ).join('');
-  document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip[data-addr]').forEach((c) => c.addEventListener('click', () => {
     $('addr').value = c.dataset.addr; check();
   }));
 }
@@ -353,23 +357,25 @@ function render(r){
         <div class="v-label" style="color:${color}">${EMOJI[r.verdict]} ${esc(r.label)}</div>
         <div class="v-token"><b style="color:var(--text)">${esc(r.name)}</b> (${esc(r.symbol)})<br>
           <span class="addr">${esc(r.address.slice(0,8))}…${esc(r.address.slice(-6))}</span>${r.demo ? ' · <b>data demo</b>' : ''}
-          ${r.inputSource && r.inputSource !== 'alamat' ? `<br>📎 Diterjemahkan dari link ${esc(r.inputSource)}` : ''}</div>
+          ${r.kind && r.kind !== 'token' ? `<br>🛡️ Jenis terdeteksi: <b>${esc(r.kind)}</b>` : r.inputSource && r.inputSource !== 'alamat' ? `<br>📎 Diterjemahkan dari link ${esc(r.inputSource)}` : ''}</div>
       </div>
     </div>
     <div class="risk-summary">${pill('ok','aman')}${pill('warn','waspada')}${pill('bad','bahaya')}${pill('unknown','data kosong')}</div>
     <div class="result-body">
-    <div class="stats">
+    ${r.summary ? `<div class="coverage"><p><b>Ringkasan bodyguard</b></p><p style="margin-top:7px">${esc(r.summary)}</p></div>` : ''}
+    ${r.kind === 'token' ? `<div class="stats">
       <div class="stat"><span>Harga</span><b>${fmtPrice(r.priceUsd)}</b></div>
       <div class="stat"><span>24 jam</span><b class="${change == null ? '' : change >= 0 ? 'up' : 'down'}">${
         change == null ? '—' : (change >= 0 ? '▲ +' : '▼ ') + change.toFixed(1).replace('.', ',') + '%'}</b></div>
       <div class="stat"><span>Holder</span><b>${r.holderCount == null ? '—' : r.holderCount.toLocaleString('id-ID')}</b></div>
-    </div>
-    <h2>Kenapa vonisnya begitu?</h2>
+    </div>` : ''}
+    <h2>Kenapa risikonya begitu?</h2>
     <div class="checks">
     ${r.checks.map((c, i) => `
       <div class="check ${esc(c.status)}" style="animation-delay:${(0.22 + i * 0.07).toFixed(2)}s"><div class="ic">${ICONS[c.status] || '❔'}</div>
         <div><b>${esc(c.title)}</b><p>${esc(c.detail)}</p></div></div>`).join('')}
     </div>
+    ${r.nextSteps && r.nextSteps.length ? `<h2>Langkah aman berikutnya</h2><div class="checks">${r.nextSteps.map((step,i)=>`<div class="check ${r.verdict==='bahaya'&&i===0?'bad':'warn'}"><div class="ic">${i+1}</div><div><b>${esc(step)}</b></div></div>`).join('')}</div>` : ''}
     ${coverageHtml(r)}
     ${auditHtml(r)}
     <img class="cardimg" id="cardImg" alt="Kartu vonis ${esc(r.symbol)} siap dibagikan">
@@ -377,9 +383,7 @@ function render(r){
     <button class="share2" id="shareBtn" type="button">📋 Salin Teks Hasil</button>
     <details class="limits"><summary>⚠️ Batas skor ini — baca sebelum percaya vonisnya</summary>
       <ul>${(r.limits || []).map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>
-    <p class="note">Skor dihitung Cek Dulu dari CoinGecko (likuiditas, pool, holder, GT Score),
-      Solana RPC publik (program/ekstensi Token-2022), dan RugCheck (LP lock, metadata).
-      Vonis hijau bukan jaminan untung — ini saringan awal, bukan nasihat keuangan.</p>
+    <p class="note">${r.kind === 'token' ? 'Skor token dihitung dari CoinGecko, Solana RPC publik, dan RugCheck.' : 'Skor bodyguard dihitung dari pola link/chat/alamat yang terdeteksi; reputasi tujuan belum tentu terbaca.'} Ini saringan awal, bukan nasihat keuangan.</p>
     </div>`;
   $('result').style.display = 'block';
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -474,7 +478,7 @@ function drawCard(r){
     const wCek = x.measureText('Cek ').width;
     x.fillStyle = '#8be04e'; x.fillText('Dulu', 132 + wCek, 96);
     x.font = font(600, 27); x.fillStyle = '#9aa7c7';
-    x.fillText('Cek token Solana sebelum beli', 134, 138);
+    x.fillText('AI Wallet Bodyguard · cek sebelum sign', 134, 138);
     x.textAlign = 'right';
     x.font = font(600, 25); x.fillStyle = '#9aa7c7';
     x.fillText(new Date(r.checkedAt || Date.now()).toLocaleDateString('id-ID',
@@ -502,7 +506,7 @@ function drawCard(r){
     const nameLine = `${r.name} (${r.symbol})`;
     x.fillText(nameLine.length > 34 ? nameLine.slice(0, 33) + '…' : nameLine, tx, 332);
     x.fillStyle = '#9aa7c7'; x.font = font(500, 27);
-    x.fillText(r.address.slice(0, 10) + '…' + r.address.slice(-8) + (r.demo ? '  ·  data demo' : ''), tx, 374);
+    const shown = r.displayAddress || r.address; x.fillText((shown.length > 34 ? shown.slice(0, 24) + '…' + shown.slice(-8) : shown) + (r.demo ? '  ·  data demo' : ''), tx, 374);
     // Tiga alasan teratas: yang buruk dulu, lalu peringatan, lalu bagus
     const order = { bad:0, warn:1, unknown:2, ok:3 };
     const reasons = [...r.checks].sort((a, b) => order[a.status] - order[b.status]).slice(0, 3);
@@ -517,7 +521,7 @@ function drawCard(r){
     // Footer atribusi + disclaimer + cakupan
     x.fillStyle = '#9aa7c7'; x.font = font(500, 24);
     const cov = r.coverage ? `Berdasarkan ${r.coverage.knownChecks}/${r.coverage.totalChecks} pemeriksaan · ` : '';
-    x.fillText(cov + 'Data onchain oleh CoinGecko · Skor hitungan Cek Dulu', 56, H - 62);
+    x.fillText(cov + (r.kind === 'token' ? 'Data onchain oleh CoinGecko · ' : 'Analisis pola risiko · ') + 'Skor hitungan Cek Dulu', 56, H - 62);
     x.fillText('Bukan nasihat keuangan. Hijau bukan jaminan untung — riset sendiri.', 56, H - 26);
     cv.toBlob((b) => resolve(b), 'image/png');
   });
@@ -529,7 +533,7 @@ async function shareCard(){
   if (!lastCardBlob) lastCardBlob = await drawCard(r);
   const file = new File([lastCardBlob], `cek-dulu-${r.symbol.toLowerCase()}-${r.score}.png`, { type:'image/png' });
   const text = `${EMOJI[r.verdict]} ${r.name} (${r.symbol}) — ${r.label}, skor ${r.score}/100. ` +
-    `Dicek pakai Cek Dulu (CoinGecko + Solana RPC + RugCheck). Bukan nasihat keuangan.`;
+    `${r.summary || 'Dicek pakai Cek Dulu AI Wallet Bodyguard.'} Bukan nasihat keuangan.`;
   try {
     if (navigator.canShare && navigator.canShare({ files:[file] })) {
       await navigator.share({ title:'Cek Dulu', text, files:[file] });
@@ -550,9 +554,9 @@ async function share(){
   const r = lastResult; if (!r) return;
   const cov = r.coverage ? ` (${r.coverage.knownChecks}/${r.coverage.totalChecks} pemeriksaan)` : '';
   const link = location.protocol.startsWith('http')
-    ? `\nCek sendiri: ${location.origin}${location.pathname}?q=${r.address}` : '';
+    ? `\nCek sendiri: ${location.origin}${location.pathname}${r.kind === 'token' ? '?q=' + r.address : ''}` : '';
   const text = `${EMOJI[r.verdict]} Cek Dulu: ${r.name} (${r.symbol}) — ${r.label}, skor ${r.score}/100${cov}.\n` +
-    `Alamat: ${r.address}${link}\nData onchain oleh CoinGecko. Bukan nasihat keuangan.`;
+    `${r.summary || ''}\nObjek: ${r.displayAddress || r.address}${link}\nBukan nasihat keuangan.`;
   try {
     if (navigator.share) { await navigator.share({ title:'Cek Dulu', text }); return; }
     throw new Error('no-share');
@@ -565,15 +569,15 @@ async function share(){
 async function check(){
   const input = $('addr').value.trim();
   $('error').style.display = 'none';
-  if (!input) { showError('Tempel dulu contract address atau link tokennya, atau pilih contoh token di bawah.'); return; }
+  if (!input) { showError('Tempel token, link, wallet, atau chat mencurigakan dulu.'); return; }
   $('loading').style.display = 'block';
   $('result').style.display = 'none';
   $('checkBtn').disabled = true;
   try {
     const r = await api('/api/check?input=' + encodeURIComponent(input));
-    try { history.replaceState(null, '', '?q=' + encodeURIComponent(r.address)); } catch {}
+    try { history.replaceState(null, '', r.kind === 'token' ? '?q=' + encodeURIComponent(r.address) : location.pathname); } catch {}
     $('loading').style.display = 'none'; // sembunyikan dulu agar posisi scroll hasil tidak bergeser
-    render(r); saveHistory(r);
+    render(r); if (r.kind === 'token') saveHistory(r);
   } catch (e) {
     showError(e.message);
   } finally {
@@ -588,11 +592,12 @@ function showError(msg){
 }
 
 $('checkBtn').addEventListener('click', check);
-$('addr').addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+$('addr').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); check(); } });
 $('pasteBtn').addEventListener('click', async () => {
   try { $('addr').value = (await navigator.clipboard.readText()).trim(); $('addr').focus(); }
   catch { showError('Browser tidak mengizinkan tempel otomatis. Tempel manual dengan tekan lama di kolom alamat.'); }
 });
+document.querySelectorAll('.chip[data-input]').forEach((c) => c.addEventListener('click', () => { $('addr').value = c.dataset.input; check(); }));
 loadExamples(); loadMode(); renderHistory();
 // Deep link ?q=<alamat atau link> — hasil bagikan bisa dibuka langsung.
 const q = new URLSearchParams(location.search).get('q');

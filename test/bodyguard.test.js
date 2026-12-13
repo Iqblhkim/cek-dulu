@@ -1,0 +1,13 @@
+'use strict';
+const assert = require('assert');
+const { analyzeBodyguard, detectInput } = require('../lib/bodyguard');
+const { checkInput } = require('../lib/handler');
+let n=0; const t=(name,fn)=>{fn(); n++; console.log('ok',name)};
+t('link claim palsu bahaya',()=>{const r=analyzeBodyguard('https://phantom-claim-airdrop.xyz/connect'); assert.equal(r.kind,'link'); assert.equal(r.verdict,'bahaya'); assert(r.checks.some(c=>/mirip brand/.test(c.title)))});
+t('domain resmi tidak dituduh palsu',()=>{const r=analyzeBodyguard('https://jup.ag/swap'); assert.equal(r.kind,'link'); assert(r.checks.some(c=>c.status==='ok'&&/resmi/.test(c.title)))});
+t('chat seed bahaya',()=>{const r=analyzeBodyguard('Admin support kirim seed phrase sekarang juga profit pasti'); assert.equal(r.kind,'chat'); assert.equal(r.verdict,'bahaya')});
+t('chat APK bahaya',()=>{const r=analyzeBodyguard('Install file undangan.apk sekarang untuk claim hadiah'); assert.equal(r.verdict,'bahaya')});
+t('wallet EVM terdeteksi',()=>{const r=analyzeBodyguard('0x1111111111111111111111111111111111111111'); assert.equal(r.kind,'wallet'); assert.equal(r.verdict,'waspada')});
+t('alamat Solana tetap token',()=>assert.equal(detectInput('EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v').kind,'token'));
+t('teks biasa unknown',()=>assert.equal(analyzeBodyguard('halo bang'),null));
+(async()=>{const r=await checkInput('https://bit.ly/claim-free-sol'); assert.equal(r.status,200); assert.equal(r.body.kind,'link'); console.log(`\n${n+1} tes bodyguard lolos`)})().catch(e=>{console.error(e);process.exit(1)});

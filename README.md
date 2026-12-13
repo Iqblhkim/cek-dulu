@@ -1,12 +1,27 @@
-# 🛡️ Cek Dulu — Cek Token Solana Sebelum Beli
+# 🛡️ Cek Dulu AI Wallet Bodyguard — Cek Sebelum Sign
 
-**Check a Solana token before you buy it — get a simple green, yellow, or red verdict in plain Indonesian.**
+**Paste a token, link, wallet, or suspicious chat — get the risk explained in plain Indonesian before you connect, sign, claim, or transfer.**
 
 Indonesia has one of the largest retail crypto communities in the world, and most new
 buyers meet tokens through Telegram/X hype with zero safety checks. Existing token
 scanners are English-only and full of jargon. **Cek Dulu** ("check first") fixes that:
 paste a Solana contract address, get one verdict screen — 🟢 Relatif Aman /
 🟡 Waspada / 🔴 Bahaya — with every reason explained in everyday Indonesian.
+
+## AI Wallet Bodyguard MVP
+
+The same input now auto-detects four object types:
+
+- **Solana token/link** — the original 10-check onchain audit.
+- **Claim/airdrop link** — lookalike-brand domains, shorteners, risky TLDs, non-HTTPS, punycode, IP hosts, and claim/connect paths.
+- **Wallet** — Solana/EVM format and burn-address checks; unknown Solana mints fall back to a limited wallet view. Approval history is explicitly not covered yet.
+- **Chat/DM text** — seed/private-key and OTP/PIN requests, APK installs, guaranteed-profit claims, urgency, fake admin/support, transfer-first and connect/sign/claim pressure.
+
+Every result returns a score, Indonesian reasons, a plain-language summary,
+next safe steps, coverage/limits, and the existing shareable PNG/text card.
+The bodyguard is a deterministic, auditable rule engine (no wallet connection,
+no seed/private-key collection, no fabricated reputation). A clean pattern scan
+is capped at “verify first”, never sold as guaranteed safe.
 
 ## Why this is not a reskin
 

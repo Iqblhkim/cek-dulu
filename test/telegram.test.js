@@ -67,7 +67,7 @@ const upd = (text, type = 'private') => ({
 
   // Teks tanpa alamat di chat pribadi -> bantuan; di grup -> diam
   const junk = await handleUpdate(upd('halo bang'), { checkInput: okCheck });
-  t('teks acak pribadi dibalas bantuan', () => assert(junk.text.includes('Tidak ketemu alamat')));
+  t('teks acak pribadi dibalas bantuan', () => assert(junk.text.includes('Input belum dikenali')));
   assert.strictEqual(await handleUpdate(upd('halo bang', 'supergroup'), { checkInput: okCheck }), null);
   n++; console.log('ok - teks acak di grup: bot diam');
 
